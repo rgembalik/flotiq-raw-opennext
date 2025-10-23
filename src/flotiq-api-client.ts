@@ -5,5 +5,7 @@ import { createNextLivePreviewMiddleware } from "@flotiq/nextjs-live-preview";
 export const flotiqApiClient = new Flotiq({
   apiKey: process.env.FLOTIQ_API_KEY,
 
-  middleware: [createNextMiddleware(), createNextLivePreviewMiddleware()],
+  middleware: [createNextMiddleware(), createNextLivePreviewMiddleware({
+    connectionMode: 'http'
+  })],
 });
